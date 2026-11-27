@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberZone | Onlayn Navbat va Bron Tizimi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            bg: '#0a0d14',
+                            card: '#121824',
+                            border: '#1e293b',
+                            neon: '#00ffcc',
+                            purple: '#8a2be2',
+                            pink: '#ff007f',
+                            accent: '#3b82f6'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Neon Glow Effects */
+        .neon-border-green {
+            box-shadow: 0 0 15px rgba(0, 255, 204, 0.3), inset 0 0 15px rgba(0, 255, 204, 0.1);
+        }
+        .neon-border-pink {
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.3), inset 0 0 15px rgba(255, 0, 127, 0.1);
+        }
+        .neon-text-green {
+            text-shadow: 0 0 8px rgba(0, 255, 204, 0.6);
+        }
+        .neon-text-pink {
+            text-shadow: 0 0 8px rgba(255, 0, 127, 0.6);
+        }
+        .cyber-grid-bg {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0d14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ffcc;
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-slate-100 font-sans min-h-screen flex flex-col cyber-grid-bg selection:bg-cyber-neon selection:text-black">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-cyber-bg/90 backdrop-blur-md border-b border-cyber-border">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('booking')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyber-neon via-cyber-accent to-cyber-pink flex items-center justify-center p-0.5">
+                    <div class="w-full h-full bg-cyber-bg rounded-[10px] flex items-center justify-center">
+                        <i class="fa-solid font-bold text-cyber-neon fa-gamepad text-xl"></i>
+                    </div>
+                </div>
+                <div>
+                    <span class="font-orbitron font-extrabold text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon to-cyber-pink">CYBER<span class="text-white">ZONE</span></span>
+                    <span class="block text-[10px] font-rajdhani tracking-widest text-slate-400 -mt-1">GAMING & SERVICE CLUB</span>
+                </div>
+            </div>
+
+            <!-- Nav Links -->
+            <nav class="hidden md:flex items-center space-x-1 bg-cyber-card p-1.5 rounded-xl border border-cyber-border">
+                <button onclick="switchTab('booking')" id="nav-booking" class="px-5 py-2 rounded-lg font-rajdhani font-semibold text-sm transition-all duration-200 bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30">
+                    <i class="fa-solid fa-calendar-plus mr-2"></i>Bron Qilish
+                </button>
+                <button onclick="switchTab('my-tickets')" id="nav-my-tickets" class="px-5 py-2 rounded-lg font-rajdhani font-semibold text-sm text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all duration-200">
+                    <i class="fa-solid fa-ticket mr-2"></i>Mening Navbatlarim
+                </button>
+                <button onclick="switchTab('admin')" id="nav-admin" class="px-5 py-2 rounded-lg font-rajdhani font-semibold text-sm text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all duration-200">
+                    <i class="fa-solid fa-user-shield mr-2"></i>Admin Dashboard
+                </button>
+            </nav>
+
+            <!-- Quick Info / Status -->
+            <div class="flex items-center space-x-4">
+                <div class="hidden sm:flex items-center space-x-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-rajdhani font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>Klub Ochiq (24/7)</span>
+                </div>
+                <!-- Mobile Menu Button -->
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-400 hover:text-white focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden bg-cyber-card border-b border-cyber-border px-4 py-3 space-y-2">
+            <button onclick="switchTab('booking'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-rajdhani font-semibold text-cyber-neon bg-cyber-neon/10 border border-cyber-neon/30 flex items-center">
+                <i class="fa-solid fa-calendar-plus mr-3"></i>Bron Qilish
+            </button>
+            <button onclick="switchTab('my-tickets'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-rajdhani font-semibold text-slate-300 hover:bg-slate-800 flex items-center">
+                <i class="fa-solid fa-ticket mr-3"></i>Mening Navbatlarim
+            </button>
+            <button onclick="switchTab('admin'); toggleMobileMenu()" class="w-full text-left px-4 py-2.5 rounded-lg text-sm font-rajdhani font-semibold text-slate-300 hover:bg-slate-800 flex items-center">
+                <i class="fa-solid fa-user-shield mr-3"></i>Admin Dashboard
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- SECTION 1: BOOKING FORM & SELECTION (TAB 1) -->
+        <section id="section-booking" class="space-y-8">
+            <!-- Hero Banner -->
+            <div class="relative rounded-2xl overflow-hidden bg-gradient-to-r from-cyber-purple/40 via-cyber-card to-cyber-bg border border-cyber-border p-6 sm:p-10">
+                <div class="absolute right-0 top-0 bottom-0 w-1/3 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-cyber-neon/20 via-transparent to-transparent pointer-events-none"></div>
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-block px-3 py-1 rounded-md bg-cyber-neon/10 text-cyber-neon text-xs font-orbitron font-semibold tracking-wider border border-cyber-neon/30 mb-4">ONLAYN NAVBAT TIZIMI</span>
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-orbitron font-extrabold tracking-tight text-white mb-3">
+                        Kompyuter Va Zonalarni <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyber-neon to-cyber-pink">Bron Qiling</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Navbatda kutmasdan o'zingizga ma'qul kompyuter yoki VIP xonani oldindan band qiling. Yuqori tezlikdagi internet va eng so'nggi PC jamlanmalari sizni kutmoqda.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Booking Stepper Container -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Main Form (Left 2 Columns) -->
+                <div class="lg:col-span-2 space-y-6">
+                    
+                    <!-- Step 1: Select Zone / Category -->
+                    <div class="bg-cyber-card rounded-2xl p-6 border border-cyber-border space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <h2 class="text-lg font-orbitron font-semibold text-white flex items-center">
+                                <span class="w-7 h-7 rounded-lg bg-cyber-neon/20 text-cyber-neon text-sm flex items-center justify-center mr-3 font-bold">1</span>
+                                Xizmat va Zonani Tanlang
+                            </h2>
+                            <span class="text-xs font-rajdhani text-slate-400">Majburiy</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" id="zone-cards-container">
+                            <!-- JS Inject Zones -->
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Select Specific Device / Seat -->
+                    <div class="bg-cyber-card rounded-2xl p-6 border border-cyber-border space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <h2 class="text-lg font-orbitron font-semibold text-white flex items-center">
+                                <span class="w-7 h-7 rounded-lg bg-cyber-neon/20 text-cyber-neon text-sm flex items-center justify-center mr-3 font-bold">2</span>
+                                Kompyuter / Joyni Tanlang
+                            </h2>
+                            <span id="selected-zone-badge" class="text-xs font-rajdhani px-2.5 py-1 rounded bg-slate-800 text-cyber-neon">Standard Zal tanlangan</span>
+                        </div>
+
+                        <!-- Visual Seat Grid -->
+                        <div class="bg-cyber-bg/70 p-4 rounded-xl border border-slate-800">
+                            <p class="text-xs text-slate-400 mb-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-info-circle mr-1"></i> Bo'sh joylardan birini tanlang:</span>
+                                <span class="flex items-center space-x-3 text-[11px]">
+                                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 mr-1"></span> Band</span>
+                                    <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-cyber-neon mr-1"></span> Bo'sh</span>
+                                </span>
+                            </p>
+                            <div class="grid grid-cols-4 sm:grid-cols-6 gap-3" id="seats-grid">
+                                <!-- JS Injects Seats -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Date & Time Selection -->
+                    <div class="bg-cyber-card rounded-2xl p-6 border border-cyber-border space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <h2 class="text-lg font-orbitron font-semibold text-white flex items-center">
+                                <span class="w-7 h-7 rounded-lg bg-cyber-neon/20 text-cyber-neon text-sm flex items-center justify-center mr-3 font-bold">3</span>
+                                Sana va Vaqtni Belgilang
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <!-- Date Picker -->
+                            <div>
+                                <label class="block text-xs font-rajdhani font-semibold text-slate-400 mb-1">BRON SANASI</label>
+                                <input type="date" id="booking-date" onchange="updateSummary()" class="w-full bg-cyber-bg border border-cyber-border focus:border-cyber-neon rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyber-neon transition">
+                            </div>
+
+                            <!-- Start Time -->
+                            <div>
+                                <label class="block text-xs font-rajdhani font-semibold text-slate-400 mb-1">BOSHLANISH VAQTI</label>
+                                <select id="booking-time" onchange="updateSummary()" class="w-full bg-cyber-bg border border-cyber-border focus:border-cyber-neon rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyber-neon transition">
+                                    <option value="10:00">10:00</option>
+                                    <option value="12:00">12:00</option>
+                                    <option value="14:00" selected>14:00</option>
+                                    <option value="16:00">16:00</option>
+                                    <option value="18:00">18:00</option>
+                                    <option value="20:00">20:00</option>
+                                    <option value="22:00">22:00</option>
+                                    <option value="00:00">00:00 (Tungi vreyam)</option>
+                                </select>
+                            </div>
+
+                            <!-- Duration (Hours) -->
+                            <div>
+                                <label class="block text-xs font-rajdhani font-semibold text-slate-400 mb-1">DAVOMIYLIGI (SOAT)</label>
+                                <div class="flex items-center bg-cyber-bg border border-cyber-border rounded-xl overflow-hidden">
+                                    <button onclick="changeHours(-1)" class="w-12 py-3 bg-slate-800 text-white font-bold hover:bg-slate-700 transition">-</button>
+                                    <span id="hours-display" class="flex-1 text-center font-orbitron font-bold text-cyber-neon">2 soat</span>
+                                    <button onclick="changeHours(1)" class="w-12 py-3 bg-slate-800 text-white font-bold hover:bg-slate-700 transition">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Customer Details -->
+                    <div class="bg-cyber-card rounded-2xl p-6 border border-cyber-border space-y-4">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <h2 class="text-lg font-orbitron font-semibold text-white flex items-center">
+                                <span class="w-7 h-7 rounded-lg bg-cyber-neon/20 text-cyber-neon text-sm flex items-center justify-center mr-3 font-bold">4</span>
+                                Mijoz Ma'lumotlari
+                            </h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-rajdhani font-semibold text-slate-400 mb-1">ISM SHARIFINGIZ *</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-user text-xs"></i></span>
+                                    <input type="text" id="customer-name" placeholder="Masalan: Ali Valiyev" class="w-full bg-cyber-bg border border-cyber-border focus:border-cyber-neon rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyber-neon transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-rajdhani font-semibold text-slate-400 mb-1">TELEFON RAQAMINGIZ *</label>
+                                <div class="relative">
+                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-500"><i class="fa-solid fa-phone text-xs"></i></span>
+                                    <input type="tel" id="customer-phone" value="+998 " placeholder="+998 90 123 45 67" class="w-full bg-cyber-bg border border-cyber-border focus:border-cyber-neon rounded-xl pl-10 pr-4 py-3 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyber-neon transition">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-rajdhani font-semibold text-slate-400 mb-1">QOSHIMCHA IZOH (IXTIYORIY)</label>
+                            <input type="text" id="customer-notes" placeholder="Masalan: O'yinlar oldindan yuklab qo'yilgan bo'lsin" class="w-full bg-cyber-bg border border-cyber-border focus:border-cyber-neon rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:ring-1 focus:ring-cyber-neon transition">
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Summary Sidebar (Right Column) -->
+                <div class="lg:col-span-1">
+                    <div class="sticky top-28 bg-cyber-card rounded-2xl p-6 border border-cyber-border space-y-6 shadow-2xl">
+                        <h3 class="text-xl font-orbitron font-bold text-white border-b border-slate-800 pb-3 flex items-center justify-between">
+                            <span>Buyurtma Xulosasi</span>
+                            <i class="fa-solid fa-receipt text-cyber-neon text-lg"></i>
+                        </h3>
+
+                        <!-- Selected Details List -->
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+                                <span class="text-slate-400">Tanlangan Zona:</span>
+                                <span id="summary-zone" class="font-semibold text-white">Standard Hall</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+                                <span class="text-slate-400">Kompyuter / Nomer:</span>
+                                <span id="summary-seat" class="font-semibold text-cyber-neon">PC-01</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+                                <span class="text-slate-400">Sana:</span>
+                                <span id="summary-date" class="font-semibold text-white">2023-10-24</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+                                <span class="text-slate-400">Boshlanish vaqti:</span>
+                                <span id="summary-time" class="font-semibold text-white">14:00</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+                                <span class="text-slate-400">Davomiyligi:</span>
+                                <span id="summary-hours" class="font-semibold text-white">2 soat</span>
+                            </div>
+                            <div class="flex justify-between py-1.5 border-b border-slate-800/60">
+                                <span class="text-slate-400">Soatlik tarif:</span>
+                                <span id="summary-rate" class="font-semibold text-slate-300">12 000 so'm</span>
+                            </div>
+                        </div>
+
+                        <!-- Price Calculation -->
+                        <div class="bg-cyber-bg p-4 rounded-xl border border-cyber-border space-y-2">
+                            <div class="flex justify-between text-xs text-slate-400">
+                                <span>Xizmat haqi (0%)</span>
+                                <span>0 so'm</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-2 border-t border-slate-800">
+                                <span class="font-orbitron text-sm font-bold text-white">JAMI SUMMA:</span>
+                                <span id="summary-total" class="font-orbitron text-xl font-extrabold text-cyber-neon neon-text-green">24 000 so'm</span>
+                            </div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <button onclick="submitBooking()" class="w-full py-4 rounded-xl bg-gradient-to-r from-cyber-neon via-teal-400 to-cyber-accent text-slate-950 font-orbitron font-extrabold text-base tracking-wider uppercase hover:opacity-95 transition transform active:scale-95 shadow-lg shadow-cyber-neon/20 flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-check-circle text-lg"></i>
+                            <span>Bron Qilish va Chipta Olish</span>
+                        </button>
+
+                        <p class="text-[11px] text-center text-slate-500">
+                            * Band qilingan vaqtdan 15 daqiqa kechikilsa, bron avtomatik bekor qilinishi mumkin.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- SECTION 2: MY TICKETS / QR STATUS (TAB 2) -->
+        <section id="section-my-tickets" class="hidden space-y-6">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h1 class="text-2xl sm:text-3xl font-orbitron font-bold text-white">Mening Navbat Chiptalarim</h1>
+                    <p class="text-slate-400 text-sm">Sizning faol va o'tgan bronlaringiz ro'yxati hamda QR statuslari</p>
+                </div>
+                <button onclick="switchTab('booking')" class="px-4 py-2 rounded-xl bg-cyber-card border border-cyber-border text-cyber-neon hover:bg-slate-800 text-sm font-rajdhani font-semibold transition">
+                    + Yangi Bron Yaratish
+                </button>
+            </div>
+
+            <!-- Tickets List -->
+            <div id="tickets-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- JS will populate tickets here -->
+            </div>
+        </section>
+
+
+        <!-- SECTION 3: ADMIN DASHBOARD (TAB 3) -->
+        <section id="section-admin" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 bg-cyber-card p-6 rounded-2xl border border-cyber-border">
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-cyber-pink animate-pulse"></span>
+                        <h1 class="text-2xl font-orbitron font-bold text-white">Admin Boshqaruv Paneli</h1>
+                    </div>
+                    <p class="text-slate-400 text-xs sm:text-sm mt-1">Real-vaqt rejimida barcha kelib tushgan navbatlarni tekshiring va boshqaring</p>
+                </div>
+
+                <!-- Stats Badges -->
+                <div class="flex items-center space-x-3 text-xs font-orbitron">
+                    <div class="bg-cyber-bg px-4 py-2 rounded-xl border border-slate-800 text-center">
+                        <span class="block text-slate-500 text-[10px]">JAMI NAVBATLAR</span>
+                        <span id="admin-stat-total" class="text-lg font-bold text-white">0</span>
+                    </div>
+                    <div class="bg-cyber-bg px-4 py-2 rounded-xl border border-slate-800 text-center">
+                        <span class="block text-slate-500 text-[10px]">TASDIQLANGAN</span>
+                        <span id="admin-stat-active" class="text-lg font-bold text-cyber-neon">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Table -->
+            <div class="bg-cyber-card rounded-2xl border border-cyber-border overflow-hidden">
+                <div class="p-4 border-b border-slate-800 flex justify-between items-center">
+                    <h3 class="font-orbitron text-sm font-semibold text-white">Kelib Tushgan Bronlar Ro'yxati</h3>
+                    <button onclick="renderAdminTable()" class="text-xs text-cyber-neon hover:underline"><i class="fa-solid fa-sync mr-1"></i> Yangilash</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-cyber-bg text-slate-400 text-xs font-rajdhani uppercase tracking-wider border-b border-slate-800">
+                                <th class="p-4">ID / QR</th>
+                                <th class="p-4">Mijoz Ismi</th>
+                                <th class="p-4">Telefon</th>
+                                <th class="p-4">Zona / Joy</th>
+                                <th class="p-4">Vaqt & Davomiylik</th>
+                                <th class="p-4">Summa</th>
+                                <th class="p-4">Status</th>
+                                <th class="p-4 text-right">Amallar</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-bookings-tbody" class="text-sm divide-y divide-slate-800/60">
+                            <!-- JS Inject Table Rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notification / Toast Popup -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-cyber-card border border-cyber-neon text-white px-5 py-4 rounded-xl shadow-2xl flex items-center space-x-3 neon-border-green">
+            <i id="toast-icon" class="fa-solid fa-circle-check text-cyber-neon text-xl"></i>
+            <div>
+                <h4 id="toast-title" class="font-orbitron font-bold text-sm">Muvaffaqiyatli!</h4>
+                <p id="toast-message" class="text-xs text-slate-300">Amaliyot bajarildi.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ticket Detail Modal -->
+    <div id="ticket-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-cyber-card border border-cyber-border w-full max-w-md rounded-2xl overflow-hidden shadow-2xl transform transition-all">
+            <div class="p-6 bg-gradient-to-b from-cyber-purple/20 to-cyber-card border-b border-slate-800 text-center relative">
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white"><i class="fa-solid fa-times text-xl"></i></button>
+                <div class="w-12 h-12 bg-cyber-neon/10 rounded-full flex items-center justify-center text-cyber-neon mx-auto mb-2 border border-cyber-neon/30">
+                    <i class="fa-solid fa-ticket text-xl"></i>
+                </div>
+                <h3 class="font-orbitron font-bold text-xl text-white">BRON CHIPTASI</h3>
+                <p class="text-xs text-slate-400">CyberZone Gaming Club</p>
+            </div>
+            <div class="p-6 space-y-4" id="modal-content">
+                <!-- Modal Details dynamically added -->
+            </div>
+            <div class="p-4 bg-cyber-bg border-t border-slate-800 text-center">
+                <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-rajdhani font-semibold text-sm transition">
+                    Yopish
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Logic Script -->
+    <script>
+        // --- DATA STRUCTURES ---
+        const ZONES = [
+            {
+                id: 'standard',
+                name: 'Standard Zal',
+                price: 12000,
+                icon: 'fa-desktop',
+                spec: 'Core i5-12400F | RTX 3060 | 165Hz Monitor',
+                color: 'cyber-neon',
+                seatsCount: 12
+            },
+            {
+                id: 'pro',
+                name: 'Pro Gaming Zone',
+                price: 18000,
+                icon: 'fa-gamepad',
+                spec: 'Core i7-13700K | RTX 4070Ti | 240Hz Monitor',
+                color: 'cyber-accent',
+                seatsCount: 8
+            },
+            {
+                id: 'vip',
+                name: 'VIP Xona (Aloxida)',
+                price: 30000,
+                icon: 'fa-crown',
+                spec: 'Aloxida xona | Core i9 | RTX 4090 | Sofalar',
+                color: 'cyber-pink',
+                seatsCount: 4
+            },
+            {
+                id: 'console',
+                name: 'PS5 & Lounge Zone',
+                price: 25000,
+                icon: 'fa-tv',
+                spec: 'PlayStation 5 | 65" 4K OLED | 4x DualSense',
+                color: 'purple-500',
+                seatsCount: 6
+            }
+        ];
+
+        // Global State
+        let selectedZoneId = 'standard';
+        let selectedSeat = 'PC-01';
+        let durationHours = 2;
+        
+        // Initial Bookings Database (Mock localStorage)
+        let bookings = JSON.parse(localStorage.getItem('cyberzone_bookings')) || [
+            {
+                id: 'CZ-8492',
+                customerName: 'Sardor Rahimjonov',
+                phone: '+998 90 987 65 43',
+                zoneName: 'VIP Xona (Aloxida)',
+                seat: 'VIP Room #1',
+                date: new Date().toISOString().split('T')[0],
+                time: '18:00',
+                hours: 3,
+                totalPrice: 90000,
+                status: 'Tasdiqlandi',
+                createdAt: new Date().toLocaleString()
+            },
+            {
+                id: 'CZ-3104',
+                customerName: 'Jasur Bek',
+                phone: '+998 93 111 22 33',
+                zoneName: 'Standard Zal',
+                seat: 'PC-05',
+                date: new Date().toISOString().split('T')[0],
+                time: '14:00',
+                hours: 2,
+                totalPrice: 24000,
+                status: 'Kutilmoqda',
+                createdAt: new Date().toLocaleString()
+            }
+        ];
+
+        // --- INIT & DOM LOAD ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('booking-date').value = today;
+
+            renderZones();
+            selectZone('standard');
+            updateSummary();
+            saveBookings();
+        });
+
+        // --- RENDER FUNCTIONS ---
+
+        // Render Zone Options
+        function renderZones() {
+            const container = document.getElementById('zone-cards-container');
+            container.innerHTML = ZONES.map(zone => `
+                <div onclick="selectZone('${zone.id}')" id="zone-card-${zone.id}" class="cursor-pointer bg-cyber-bg p-4 rounded-xl border border-cyber-border hover:border-cyber-neon transition-all duration-200 relative group">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="w-10 h-10 rounded-lg bg-slate-800 flex items-center justify-center text-cyber-neon group-hover:scale-110 transition-transform">
+                            <i class="fa-solid ${zone.icon} text-lg"></i>
+                        </div>
+                        <span class="text-xs font-orbitron font-bold text-cyber-neon bg-cyber-neon/10 px-2 py-1 rounded border border-cyber-neon/20">
+                            ${zone.price.toLocaleString()} so'm/s
+                        </span>
+                    </div>
+                    <h3 class="font-orbitron font-bold text-sm text-white mb-1">${zone.name}</h3>
+                    <p class="text-xs text-slate-400 line-clamp-2">${zone.spec}</p>
+                </div>
+            `).join('');
+        }
+
+        // Handle Zone Selection
+        function selectZone(zoneId) {
+            selectedZoneId = zoneId;
+            const zone = ZONES.find(z => z.id === zoneId);
+
+            // Highlight card
+            ZONES.forEach(z => {
+                const el = document.getElementById(`zone-card-${z.id}`);
+                if (z.id === zoneId) {
+                    el.classList.add('border-cyber-neon', 'neon-border-green', 'bg-slate-800/50');
+                    el.classList.remove('border-cyber-border', 'bg-cyber-bg');
+                } else {
+                    el.classList.remove('border-cyber-neon', 'neon-border-green', 'bg-slate-800/50');
+                    el.classList.add('border-cyber-border', 'bg-cyber-bg');
+                }
+            });
+
+            document.getElementById('selected-zone-badge').innerText = `${zone.name} tanlandi`;
+            
+            // Generate Seats for this zone
+            renderSeats(zone);
+            updateSummary();
+        }
+
+        // Render Seats Grid
+        function renderSeats(zone) {
+            const grid = document.getElementById('seats-grid');
+            let html = '';
+            
+            const prefix = zone.id === 'vip' ? 'VIP-' : zone.id === 'console' ? 'PS-' : 'PC-';
+
+            for (let i = 1; i <= zone.seatsCount; i++) {
+                const seatName = `${prefix}${i < 10 ? '0' + i : i}`;
+                // Randomly disable 2 seats for realistic demo
+                const isTaken = (i === 3 || i === 7); 
+                const isSelected = selectedSeat === seatName;
+
+                let stateClasses = 'bg-cyber-card text-white hover:border-cyber-neon border-cyber-border cursor-pointer';
+                if (isTaken) {
+                    stateClasses = 'bg-slate-900 text-slate-600 border-slate-800 cursor-not-allowed opacity-50';
+                } else if (isSelected) {
+                    stateClasses = 'bg-cyber-neon text-slate-950 font-bold border-cyber-neon shadow-lg shadow-cyber-neon/30';
+                }
+
+                html += `
+                    <button 
+                        ${isTaken ? 'disabled' : ''} 
+                        onclick="selectSeat('${seatName}')"
+                        class="p-3 rounded-xl border text-center transition flex flex-col items-center justify-center space-y-1 ${stateClasses}">
+                        <i class="fa-solid ${zone.icon} text-sm"></i>
+                        <span class="text-xs font-orbitron font-semibold">${seatName}</span>
+                    </button>
+                `;
+            }
+
+            grid.innerHTML = html;
+            // Default seat reset if invalid
+            if (!selectedSeat.startsWith(prefix)) {
+                selectedSeat = `${prefix}01`;
+            }
+        }
+
+        // Select Seat
+        function selectSeat(seatName) {
+            selectedSeat = seatName;
+            const zone = ZONES.find(z => z.id === selectedZoneId);
+            renderSeats(zone);
+            updateSummary();
+        }
+
+        // Change hours duration
+        function changeHours(delta) {
+            durationHours += delta;
+            if (durationHours < 1) durationHours = 1;
+            if (durationHours > 12) durationHours = 12;
+            document.getElementById('hours-display').innerText = `${durationHours} soat`;
+            updateSummary();
+        }
+
+        // Update Real-Time Summary Sidebar
+        function updateSummary() {
+            const zone = ZONES.find(z => z.id === selectedZoneId);
+            const date = document.getElementById('booking-date').value || 'Tanlanmadi';
+            const time = document.getElementById('booking-time').value;
+
+            const total = zone.price * durationHours;
+
+            document.getElementById('summary-zone').innerText = zone.name;
+            document.getElementById('summary-seat').innerText = selectedSeat;
+            document.getElementById('summary-date').innerText = date;
+            document.getElementById('summary-time').innerText = time;
+            document.getElementById('summary-hours').innerText = `${durationHours} soat`;
+            document.getElementById('summary-rate').innerText = `${zone.price.toLocaleString()} so'm`;
+            document.getElementById('summary-total').innerText = `${total.toLocaleString()} so'm`;
+        }
+
+        // --- SUBMIT BOOKING ---
+        function submitBooking() {
+            const name = document.getElementById('customer-name').value.trim();
+            const phone = document.getElementById('customer-phone').value.trim();
+            const date = document.getElementById('booking-date').value;
+            const time = document.getElementById('booking-time').value;
+
+            if (!name || name.length < 3) {
+                showToast("Xatolik", "Iltimos, ism-sharifingizni to'liq kiriting!", "fa-circle-exclamation", "pink");
+                return;
+            }
+
+            if (!phone || phone.length < 9) {
+                showToast("Xatolik", "Telefon raqamingizni to'g'ri kiriting!", "fa-circle-exclamation", "pink");
+                return;
+            }
+
+            const zone = ZONES.find(z => z.id === selectedZoneId);
+            const totalPrice = zone.price * durationHours;
+            const bookingId = 'CZ-' + Math.floor(1000 + Math.random() * 9000);
+
+            const newBooking = {
+                id: bookingId,
+                customerName: name,
+                phone: phone,
+                zoneName: zone.name,
+                seat: selectedSeat,
+                date: date,
+                time: time,
+                hours: durationHours,
+                totalPrice: totalPrice,
+                status: 'Tasdiqlandi',
+                createdAt: new Date().toLocaleString()
+            };
+
+            bookings.unshift(newBooking);
+            saveBookings();
+
+            showToast("Muvaffaqiyatli!", "Navbatingiz band qilindi va chipta hosil bo'ldi.", "fa-circle-check", "green");
+            
+            // Switch to tickets tab and display modal
+            switchTab('my-tickets');
+            openTicketModal(newBooking.id);
+
+            // Reset form fields
+            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-notes').value = '';
+        }
+
+        // --- RENDER TICKETS (MY TICKETS TAB) ---
+        function renderMyTickets() {
+            const container = document.getElementById('tickets-container');
+            if (bookings.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-cyber-card rounded-2xl border border-cyber-border">
+                        <i class="fa-solid fa-ticket-simple text-4xl text-slate-600 mb-3"></i>
+                        <p class="text-slate-400 font-rajdhani">Sizda hali bron qilingan navbatlar yo'q.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = bookings.map(ticket => `
+                <div class="bg-cyber-card rounded-2xl border border-cyber-border overflow-hidden hover:border-cyber-neon transition group">
+                    <div class="p-5 border-b border-slate-800/80 flex justify-between items-start">
+                        <div>
+                            <span class="text-[10px] font-orbitron text-cyber-neon tracking-widest block mb-1">ID: ${ticket.id}</span>
+                            <h3 class="font-orbitron font-bold text-lg text-white">${ticket.zoneName}</h3>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold font-rajdhani ${getStatusBadgeClass(ticket.status)}">
+                            ${ticket.status}
+                        </span>
+                    </div>
+                    <div class="p-5 space-y-2 text-xs text-slate-300">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Mijoz:</span>
+                            <span class="font-semibold text-white">${ticket.customerName}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Kompyuter/Joy:</span>
+                            <span class="font-bold text-cyber-neon">${ticket.seat}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Vaqti:</span>
+                            <span class="font-semibold text-white">${ticket.date} | ${ticket.time} (${ticket.hours} soat)</span>
+                        </div>
+                        <div class="flex justify-between pt-2 border-t border-slate-800">
+                            <span class="text-slate-500">Jami narx:</span>
+                            <span class="font-orbitron font-bold text-sm text-cyber-neon">${ticket.totalPrice.toLocaleString()} so'm</span>
+                        </div>
+                    </div>
+                    <div class="p-3 bg-cyber-bg border-t border-slate-800 flex justify-between items-center">
+                        <button onclick="openTicketModal('${ticket.id}')" class="w-full py-2 bg-cyber-neon/10 hover:bg-cyber-neon/20 border border-cyber-neon/30 text-cyber-neon rounded-xl font-rajdhani font-semibold text-xs transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-qrcode"></i>
+                            <span>QR Chiptani Ko'rish</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Helper Status Colors
+        function getStatusBadgeClass(status) {
+            switch(status) {
+                case 'Tasdiqlandi': return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/30';
+                case 'Kutilmoqda': return 'bg-amber-500/10 text-amber-400 border border-amber-500/30';
+                case 'Bajarildi': return 'bg-blue-500/10 text-blue-400 border border-blue-500/30';
+                case 'Bekor qilindi': return 'bg-rose-500/10 text-rose-400 border border-rose-500/30';
+                default: return 'bg-slate-700 text-slate-300';
+            }
+        }
+
+        // --- RENDER ADMIN DASHBOARD ---
+        function renderAdminTable() {
+            const tbody = document.getElementById('admin-bookings-tbody');
+            
+            // Update stats
+            document.getElementById('admin-stat-total').innerText = bookings.length;
+            document.getElementById('admin-stat-active').innerText = bookings.filter(b => b.status === 'Tasdiqlandi').length;
+
+            if (bookings.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-500">Navbatlar mavjud emas</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = bookings.map(item => `
+                <tr class="hover:bg-slate-800/40 transition">
+                    <td class="p-4 font-orbitron font-bold text-xs text-cyber-neon">${item.id}</td>
+                    <td class="p-4 font-semibold text-white">${item.customerName}</td>
+                    <td class="p-4 text-slate-400 text-xs">${item.phone}</td>
+                    <td class="p-4">
+                        <span class="block text-xs font-semibold text-white">${item.zoneName}</span>
+                        <span class="text-[11px] text-cyber-neon font-mono">${item.seat}</span>
+                    </td>
+                    <td class="p-4 text-xs text-slate-300">
+                        ${item.date} <br/>
+                        <span class="text-slate-400 font-semibold">${item.time} (${item.hours} soat)</span>
+                    </td>
+                    <td class="p-4 font-orbitron font-bold text-xs text-white">${item.totalPrice.toLocaleString()} so'm</td>
+                    <td class="p-4">
+                        <span class="px-2.5 py-1 rounded-full text-[10px] font-semibold ${getStatusBadgeClass(item.status)}">
+                            ${item.status}
+                        </span>
+                    </td>
+                    <td class="p-4 text-right space-x-1">
+                        ${item.status !== 'Tasdiqlandi' ? `<button onclick="updateBookingStatus('${item.id}', 'Tasdiqlandi')" class="p-1.5 rounded bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 text-xs" title="Tasdiqlash"><i class="fa-solid fa-check"></i></button>` : ''}
+                        ${item.status !== 'Bajarildi' ? `<button onclick="updateBookingStatus('${item.id}', 'Bajarildi')" class="p-1.5 rounded bg-blue-500/20 text-blue-400 hover:bg-blue-500/30 text-xs" title="Tugallandi"><i class="fa-solid fa-flag-checkered"></i></button>` : ''}
+                        ${item.status !== 'Bekor qilindi' ? `<button onclick="updateBookingStatus('${item.id}', 'Bekor qilindi')" class="p-1.5 rounded bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 text-xs" title="Bekor qilish"><i class="fa-solid fa-ban"></i></button>` : ''}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateBookingStatus(id, newStatus) {
+            const booking = bookings.find(b => b.id === id);
+            if (booking) {
+                booking.status = newStatus;
+                saveBookings();
+                renderAdminTable();
+                showToast("Status o'zgardi", `Bron #${id} statusi '${newStatus}'ga o'zgartirildi`, "fa-solid fa-rotate", "green");
+            }
+        }
+
+        // Save state to localStorage
+        function saveBookings() {
+            localStorage.setItem('cyberzone_bookings', JSON.stringify(bookings));
+        }
+
+        // --- TICKET MODAL & QR SIMULATION ---
+        function openTicketModal(ticketId) {
+            const ticket = bookings.find(b => b.id === ticketId);
+            if (!ticket) return;
+
+            const modalContent = document.getElementById('modal-content');
+            
+            // Generate pseudo QR Code visualization using SVG
+            modalContent.innerHTML = `
+                <div class="bg-white p-4 rounded-xl flex flex-col items-center justify-center text-slate-900 border-2 border-cyber-neon shadow-inner">
+                    <svg class="w-40 h-40" viewBox="0 0 100 100" fill="currentColor">
+                        <!-- Simulated QR Code SVG pattern -->
+                        <rect x="0" y="0" width="30" height="30" fill="#000" />
+                        <rect x="5" y="5" width="20" height="20" fill="#fff" />
+                        <rect x="10" y="10" width="10" height="10" fill="#000" />
+                        
+                        <rect x="70" y="0" width="30" height="30" fill="#000" />
+                        <rect x="75" y="5" width="20" height="20" fill="#fff" />
+                        <rect x="80" y="10" width="10" height="10" fill="#000" />
+
+                        <rect x="0" y="70" width="30" height="30" fill="#000" />
+                        <rect x="5" y="75" width="20" height="20" fill="#fff" />
+                        <rect x="10" y="80" width="10" height="10" fill="#000" />
+
+                        <rect x="35" y="5" width="15" height="15" fill="#000" />
+                        <rect x="55" y="20" width="10" height="25" fill="#000" />
+                        <rect x="35" y="35" width="25" height="10" fill="#000" />
+                        <rect x="70" y="45" width="20" height="20" fill="#000" />
+                        <rect x="40" y="70" width="15" height="25" fill="#000" />
+                        <rect x="65" y="75" width="25" height="15" fill="#000" />
+                    </svg>
+                    <span class="font-mono text-xs font-bold tracking-widest mt-2">${ticket.id}</span>
+                </div>
+
+                <div class="space-y-2 text-xs border-t border-slate-800 pt-3">
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Mijoz:</span>
+                        <span class="font-bold text-white">${ticket.customerName}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Telefon:</span>
+                        <span class="text-slate-300 font-mono">${ticket.phone}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Zona / Xona:</span>
+                        <span class="font-bold text-cyber-neon">${ticket.zoneName} (${ticket.seat})</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Sana va Vaqt:</span>
+                        <span class="font-semibold text-white">${ticket.date} — ${ticket.time}</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-400">Davomiyligi:</span>
+                        <span class="font-semibold text-white">${ticket.hours} Soat</span>
+                    </div>
+                    <div class="flex justify-between text-sm pt-2 border-t border-slate-800">
+                        <span class="font-orbitron text-slate-300">Summa:</span>
+                        <span class="font-orbitron font-bold text-cyber-neon">${ticket.totalPrice.toLocaleString()} so'm</span>
+                    </div>
+                </div>
+
+                <p class="text-[10px] text-center text-slate-500 italic">
+                    Administratorga ushbu QR-kod va ID raqamni ko'rsatib kompyuterga o'tishingiz mumkin.
+                </p>
+            `;
+
+            document.getElementById('ticket-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('ticket-modal').classList.add('hidden');
+        }
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tabName) {
+            document.getElementById('section-booking').classList.add('hidden');
+            document.getElementById('section-my-tickets').classList.add('hidden');
+            document.getElementById('section-admin').classList.add('hidden');
+
+            // Reset Nav Styles
+            ['booking', 'my-tickets', 'admin'].forEach(t => {
+                const btn = document.getElementById(`nav-${t}`);
+                if (btn) {
+                    btn.className = "px-5 py-2 rounded-lg font-rajdhani font-semibold text-sm text-slate-400 hover:text-white hover:bg-slate-800/50 transition-all duration-200";
+                }
+            });
+
+            // Activate Active Tab
+            const activeBtn = document.getElementById(`nav-${tabName}`);
+            if (activeBtn) {
+                activeBtn.className = "px-5 py-2 rounded-lg font-rajdhani font-semibold text-sm transition-all duration-200 bg-cyber-neon/10 text-cyber-neon border border-cyber-neon/30";
+            }
+
+            if (tabName === 'booking') {
+                document.getElementById('section-booking').classList.remove('hidden');
+            } else if (tabName === 'my-tickets') {
+                document.getElementById('section-my-tickets').classList.remove('hidden');
+                renderMyTickets();
+            } else if (tabName === 'admin') {
+                document.getElementById('section-admin').classList.remove('hidden');
+                renderAdminTable();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(title, message, iconClass = "fa-circle-check", type = "green") {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-title').innerText = title;
+            document.getElementById('toast-message').innerText = message;
+            
+            const icon = document.getElementById('toast-icon');
+            icon.className = `fa-solid ${iconClass} text-xl ${type === 'pink' ? 'text-cyber-pink' : 'text-cyber-neon'}`;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
